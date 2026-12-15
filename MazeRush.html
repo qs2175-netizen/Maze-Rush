@@ -1,0 +1,182 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Maze Rush • Race studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#1a2130,transparent 58%),#0c1018;color:#f3f5fd;font:15px Arial,sans-serif;min-height:100vh}main{max-width:1440px;margin:auto;padding:0 4% 38px}header,.row,nav,.stats,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{height:78px;border-bottom:1px solid #ffffff18;margin-bottom:26px}.logo{font:bold italic 27px Arial;letter-spacing:-1.6px}.lime,em{color:#c0ff55}header svg{width:41px}.push{margin-left:auto}button,select{font:600 14px Arial;color:inherit;background:#202839;border:1px solid #344056;border-radius:10px;padding:12px 15px;cursor:pointer}button:hover,select:hover{filter:brightness(1.25)}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}button.on,#go{background:#beff57;color:#101810;border-color:transparent}nav{background:#0c111b;border:1px solid #303949;padding:4px;border-radius:14px;gap:3px}nav button{background:none;border:none;color:#a6b0c4}h1{font-size:clamp(34px,4vw,58px);letter-spacing:-.055em;margin:8px 0}p{color:#a7b3c9;line-height:1.5;margin:5px 0}small,label,footer,.tag{font:bold 11px monospace;letter-spacing:1.1px;color:#97a5bd;text-transform:uppercase}.tag{color:var(--c,#beff57)}.bar{margin:22px 0 15px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.bar label{display:grid;gap:7px}#go{min-width:142px;font-weight:800}#boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}article,.panel,dialog{border:1px solid #303b50;border-radius:18px;background:#151c29;padding:16px;min-width:0}article{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 9%,#151c29),#151c29 45%);border-top:3px solid var(--c)}h2{margin:0;font-size:23px;letter-spacing:-.7px}article h2{color:var(--c)}article p{font-size:13px;margin:4px 0 14px}canvas{width:100%;display:block;background:#0a101a;border-radius:9px;touch-action:manipulation}.stats{justify-content:space-between;margin-top:14px;gap:4px}.stats b{display:block;font: bold 19px monospace;margin-top:4px}.stats small{font-size:10px}.panel{margin-top:18px}.meter{height:7px;border-radius:6px;background:#283145;overflow:hidden}.meter div{height:100%;background:var(--c);border-radius:6px}.rank{display:grid;grid-template-columns:28px 94px 1fr 94px;align-items:center;margin:14px 0 0;font: bold 13px monospace}.rank span:last-child{text-align:right}footer{margin:18px 0;text-transform:none;letter-spacing:0}dialog{color:white;max-width:min(92vw,560px);padding:24px}dialog::backdrop{background:#03060bcc;backdrop-filter:blur(6px)}[hidden]{display:none!important}#pad{text-align:center;margin:12px}#pad button{font-size:20px;touch-action:manipulation}#clock{font:bold 24px monospace}#boards.duel{grid-template-columns:repeat(2,minmax(0,1fr));max-width:890px;margin:auto}#editbox{margin:14px auto;max-width:490px}#editbox canvas{touch-action:none;cursor:crosshair;margin:12px 0}
+@media(max-width:1000px){#boards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){article{padding:9px}#boards{gap:7px}.stats small{font-size:8px;letter-spacing:0}.stats b{font-size:14px}article p{font-size:11px;min-height:26px}article h2{font-size:17px}.tag{font-size:10px}header{height:62px;margin-bottom:15px}button,select{padding:10px;font-size:12px}.bar{gap:7px}.bar .push{margin-left:0}.row{gap:6px}.rank{grid-template-columns:22px 82px 1fr 78px}#go{min-width:110px}}
+
+#info{width:570px;max-height:88dvh;overflow:auto;border-top:3px solid #beff57;line-height:1.48}
+#info h2{font-size:30px;letter-spacing:-1px;margin:5px 0 12px}
+#info h3{font-size:16px;margin:0 0 4px}#info p{color:#c2cde0;font-size:14px}
+.lesson{padding:14px;background:#0d1420;border-radius:12px;margin:10px 0}
+kbd{display:inline-block;font:600 13px monospace;min-width:24px;text-align:center;border:1px solid #53627a;border-bottom-width:3px;padding:4px;border-radius:5px;background:#242f42}
+.keys{display:flex;gap:4px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.flag{display:inline-block;width:16px;height:16px;background:repeating-conic-gradient(white 0 25%,#101522 25% 50%) 0 0/8px 8px;vertical-align:middle;border-radius:2px}
+summary{cursor:pointer;font-weight:bold;padding:12px 0}details{border-top:1px solid #374155}details p{padding-bottom:7px}
+#cue{background:#172234;border:1px solid #374660;border-radius:12px;padding:12px 15px;margin:0 0 14px;color:#dbe6fa;font-size:14px;line-height:1.5}
+#cue.result{color:#d8ffa2;border-color:#74934d;background:#1b2a20;font-weight:bold}
+#got{width:100%;margin-top:14px}
+#info strong{color:white}
+@media(max-width:500px){#info{padding:15px}.lesson{padding:10px}#info h2{font-size:24px}}
+</style>
+<main><header><svg viewBox="0 0 44 38" fill="#beff57"><path d="M0 34 12 4h9l-1 15L32 4h12L32 34h-9l7-17-13 17h-5l1-17-7 17Z"/></svg><div class=logo>MAZE <em>RUSH</em></div><button class=push id=help>ⓘ　How to play</button></header>
+<div class=row><div><small class=lime id=seed></small><h1 id=title>Algorithm race</h1><p id=subtitle>Four search strategies. One maze. Who reaches the flag first?</p></div><nav class=push><button id=race class=on>Algorithm race</button><button id=human>Human vs AI</button></nav></div>
+<div class=bar>
+<label>Difficulty<select id=size><option value=13>Easy · 13×13</option><option selected value=21>Medium · 21×21</option><option value=31>Hard · 31×31</option></select></label>
+<label>Terrain<select id=terrain><option value=1>Mixed</option><option value=0>Classic</option></select></label>
+<label id=op hidden>Opponent<select id=bot><option>BFS</option><option>DFS</option><option>Dijkstra</option><option selected>A*</option></select></label>
+<label>Speed<select id=speed><option value=3>3 / sec</option><option value=8>8 / sec</option><option selected value=20>20 / sec</option><option value=60>60 / sec</option></select></label>
+<button id=newmap class=push>⤨　New maze</button><button id=demo>Demo track</button><button id=edit>Edit maze</button><button id=reset>↺　Reset</button><button id=go>▶　Start race</button></div>
+<div id=editbox class=panel hidden><div class=row><h2>Maze editor</h2><select class=push id=brush><option value=0>Wall</option><option value=1>Floor</option><option value=3>Grass</option><option value=6>Mud</option></select></div><canvas id=editor></canvas><p id=error>Drag to paint. The start, flag and outer border are fixed.</p><div class=row><button id=cancel>Cancel</button><button class="on push" id=save>Apply maze</button></div></div>
+<div id=play><div id=cue role=status aria-live=polite></div><div id=boards></div><div id=pad hidden><button data-d=0>↑</button><br><button data-d=3>←</button> <button data-d=2>↓</button> <button data-d=1>→</button></div>
+<footer><span class=lime>● Start</span><span><i class=flag></i> Finish</span><span>Floor ×1</span><span style="color:#72d7ac">⁙ Grass ×3</span><span style="color:#f7bd76">≈ Mud ×6</span><span>◩ Explored</span><span>━ Final path</span><span class=push id=engine></span></footer>
+<section class=panel><div class=row><h2>Leaderboard</h2><span class="tag push" id=status>Ready</span><span id=clock>0.00s</span></div><p id=note></p><div id=ranking></div></section></div>
+<dialog id=info aria-labelledby="guideTitle">
+<button style="float:right" id=closeInfo aria-label="Close guide">✕</button>
+<small class=lime>Maze Rush　/　Quick start</small>
+<h2 id=guideTitle>First to the flag wins.</h2>
+<div class=row><span class=lime>● Start</span> → <span class=flag></span> Finish <span class=push style="color:#bac6dc">Move up, down, left or right.</span></div>
+<div class=lesson><h3 style="color:#50dcff">01　Watch · Algorithm race</h3>
+<p>Press <strong>Start race</strong> to watch four algorithms search identical mazes. No controls needed. The first to explore the flag wins. A bright line shows each final route.</p></div>
+<div class=lesson><h3 style="color:#ffda65">02　Play · Human vs AI</h3>
+<p>Choose an opponent and press <strong>Start race</strong>. Move on the <strong>left board</strong> using the keys below or tap the on-screen arrows. Reach the flag before the AI explores it on the right.</p>
+<div class=keys><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>　or　<kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div></div>
+<p><strong>Speed</strong> sets how many cells each AI explores per second. Try 3/sec for your first duel. Your moves have no speed penalty.</p>
+<p id=pausedHint hidden class=lime>Race paused. Close this guide and press Resume to continue.</p>
+<button class=on id=got autofocus>Got it!</button>
+<details id=more><summary>Terrain &amp; movement</summary>
+<p><strong>Floor</strong> costs 1. <span style="color:#72d7ac">⁙ Grass</span> costs 3. <span style="color:#f7bd76">≈ Mud</span> costs 6. Blue-gray walls block movement. In Classic mode all open cells cost 1.</p>
+<p>Cost can change the route an AI chooses. It never slows movement or decides the winner. The starting square is free.</p></details>
+<details><summary>Visited, Steps &amp; Cost</summary>
+<p><strong>Visited</strong> counts distinct cells, including the start once visited. The leaderboard bars show what fraction of open cells each racer has explored.</p>
+<p><strong>Steps</strong> counts your moves, including backtracking. <strong>Cost</strong> adds the price of every cell you enter, even on repeat visits. Move onto mud and back to a floor start for 2 steps and a cost of 7.</p>
+<p>AI Steps and Cost describe only the final route. A dash means the search is still incomplete. The timer shows active playback time. Racers finishing on the same tick share a rank.</p></details>
+<details><summary>Choosing an opponent</summary><p><strong>BFS</strong> finds a route with the fewest steps. <strong>DFS</strong> goes deep into one branch at a time. <strong>Dijkstra</strong> finds the lowest cost. <strong>A*</strong> uses distance to the flag to guide its search for a lowest-cost route.</p><p>The moving AI marker shows the cell being examined, so it can jump between branches. Try <strong>Demo track</strong> to see why a longer path can cost less.</p></details>
+<details><summary>Replay or build a maze</summary><p><strong>Reset</strong> keeps the layout. <strong>New maze</strong> generates another one. In <strong>Edit maze</strong>, select a brush, drag to paint, then press <strong>Apply maze</strong>. Keep a route open to the flag.</p><p>Changing the map, mode or opponent resets progress. You can adjust speed during play.</p></details>
+</dialog></main>
+<script>
+const $=id=>document.getElementById(id), algs=['BFS','DFS','Dijkstra','A*'],colors=['#50dcff','#ff9571','#bc98ff','#c0ff59'],desc=['Breadth-first search','Depth-first search','Lowest cost first','Cost + distance'];
+let n,g,end,number,duel=false,players=[],state='ready',elapsed=0,last,credit=0,draft=null,version=0,painting=false;
+function adj(i){return [i-n,i+1,i+n,i-1]}
+function newMap(){
+ n=+$('size').value;end=n*n-n-2;number=Math.floor(Math.random()*90000)+10000;
+ let s=number,rand=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296);
+ g=Array(n*n).fill(0);let stack=[n+1];g[n+1]=1;
+ while(stack.length){let i=stack.at(-1),opts=adj(i).map(j=>2*j-i).filter(j=>j>n&&j<n*(n-1)&&Math.abs(j%n-i%n)<=2&&!g[j]);
+ if(!opts.length){stack.pop();continue}let j=opts[Math.floor(rand()*opts.length)];g[j]=g[(i+j)/2]=1;stack.push(j)}
+ for(let i=n+1;i<end;i++)if(i%n&&i%n<n-1&&!g[i]&&rand()<.22&&((g[i-1]&&g[i+1])||(g[i-n]&&g[i+n])))g[i]=1;
+ if(+$('terrain').value)for(let i=n+2;i<end;i++)if(g[i]){let r=rand();g[i]=r<.09?6:r<.23?3:1}
+ $('seed').textContent='Circuit / '+number;reset()
+}
+function solve(name,map){
+ let start=n+1,q=[start],parent={[start]:null},d={[start]:0},seen=new Set(),order=[],weighted=['Dijkstra','A*'].includes(name);
+ let score=i=>d[i]+(name==='A*'?n-2-i%n+n-2-Math.floor(i/n):0);
+ while(q.length){
+ if(weighted)q.sort((a,b)=>score(a)-score(b));
+ let i=name==='DFS'?q.pop():q.shift();seen.add(i);order.push(i);
+ if(i===end){let path=[];while(i!=null){path.unshift(i);i=parent[i]}return {order,path}}
+ for(let j of adj(i)){if(!map[j]||seen.has(j))continue;
+ let cost=d[i]+map[j];if(!(j in d)){q.push(j)}else if(!weighted||cost>=d[j])continue;
+ parent[j]=i;d[j]=cost}
+ }return null
+}
+function draw(c,map,p){
+ let u=28;c.width=c.height=n*u;let ctx=c.getContext('2d'),x=i=>i%n*u,y=i=>Math.floor(i/n)*u;
+ function rect(i,color,a=0){ctx.fillStyle=color;ctx.fillRect(x(i)+a,y(i)+a,u-2*a,u-2*a)}
+ function dot(i,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x(i)+14,y(i)+14,r,0,7);ctx.fill()}
+ map.forEach((v,i)=>{if(!v){rect(i,'#344055');rect(i,'#303b50',1);return}
+ if(v>1)rect(i,v===3?'#173934':'#493328',1);
+ if(p?.seen.has(i))rect(i,p.color+'52');
+ if(v>1){ctx.fillStyle=v===3?'#76d6ad':'#ffbd77';ctx.font='bold 19px Arial';ctx.fillText(v===3?'⁙':'≈',x(i)+7,y(i)+20)}
+ });
+ if(p&&(p.time!=null||p.name==='You')){ctx.strokeStyle=p.color;ctx.lineWidth=8;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();p.path.forEach(i=>ctx.lineTo(x(i)+14,y(i)+14));ctx.stroke()}
+ dot(n+1,'#c0ff59',9);rect(end,'white',2);ctx.fillStyle='#101522';for(let a=0;a<4;a++)for(let b=0;b<4;b++)if((a+b)%2)ctx.fillRect(x(end)+2+a*6,y(end)+2+b*6,6,6);
+ if(p&&p.time==null&&p.pos!==n+1){ctx.shadowBlur=16;ctx.shadowColor=p.color;dot(p.pos,p.color,12);dot(p.pos,'white',6)}
+}
+function reset(){
+ version++;state='ready';elapsed=credit=0;draft=null;$('editbox').hidden=true;$('play').hidden=false;
+ $('op').hidden=$('pad').hidden=!duel;$('boards').className=duel?'duel':'';
+ $('race').classList.toggle('on',!duel);$('human').classList.toggle('on',duel);
+ $('title').textContent=duel?'Human vs AI':'Algorithm race';
+ $('subtitle').textContent=duel?'Use WASD or arrow keys to beat the search algorithm.':'Four search strategies. One maze. Who reaches the flag first?';
+ players=(duel?['You',$('bot').value]:algs).map(name=>({name,color:colors[algs.indexOf(name)]||'#ffda65',seen:new Set(),pos:n+1,path:[n+1],time:null}));
+ $('boards').innerHTML=players.map((p,i)=>'<article style="--c:'+p.color+'"><div class=row><h2>'+p.name+'</h2><span class="tag push" id=t'+i+'>Ready</span></div><p>'+(desc[algs.indexOf(p.name)]||'Manual control')+'</p><canvas id=c'+i+'></canvas><div class=stats id=s'+i+'></div></article>').join('');
+ $('go').disabled=false;$('engine').textContent='';render()
+}
+function render(){
+ $('clock').textContent=(elapsed/1000).toFixed(2)+'s';$('status').textContent=state;
+ $('go').textContent=({ready:'▶　Start race',running:'Ⅱ　Pause',paused:'▶　Resume',finished:'↺　Race again',loading:'Loading…',editing:'Editing'})[state];
+ let sorted=[...players].sort((a,b)=>(a.time??Infinity)-(b.time??Infinity)||b.seen.size-a.seen.size),total=g.filter(Boolean).length;
+ let winners=sorted.filter(p=>p.time!=null&&p.time===sorted[0].time);
+ let cue=winners.length?(winners.length>1?'Tie! '+winners.map(p=>p.name).join(' & '):duel?(winners[0].name==='You'?'You win!':winners[0].name+' wins!'):winners[0].name+' wins!')+'　•　'+(winners[0].time/1000).toFixed(2)+' s　'+(state==='finished'?'Race complete. Try Race again.':duel&&players[0].time==null?'Keep moving to finish your route.':'The remaining racers are still searching.'):
+ duel?'You are on the left. '+(state==='ready'?'Press Start race, then use ':'Use ')+'WASD, arrow keys or the buttons below to reach the flag.':'Watch all four boards. The first algorithm to explore the checkered flag wins.';
+ if(state==='paused')cue='Paused. Press Resume to continue.';
+ if($('cue').textContent!==cue)$('cue').textContent=cue;
+ $('cue').className=winners.length?'result':'';
+ $('note').textContent=winners.length?winners.map(p=>p.name).join(' & ')+(winners.length>1?' tied for first.':' reached the flag first.')+' Bars show explored cells.':'First to reach the flag wins. Bars show the share of open cells explored.';
+ $('ranking').innerHTML=sorted.map(p=>'<div class=rank style="--c:'+p.color+'"><span>'+(p.time==null?'·':1+sorted.filter(a=>a.time!=null&&a.time<p.time).length)+'</span><span style="color:var(--c)">'+p.name+'</span><div class=meter><div style="width:'+100*p.seen.size/total+'%"></div></div><span>'+(p.time==null?p.seen.size+' cells':(p.time/1000).toFixed(2)+'s')+'</span></div>').join('');
+ players.forEach((p,i)=>{
+ draw($('c'+i),g,p);$('t'+i).textContent=p.time!=null?'Done':state==='running'?'Racing':state;
+ let show=p.time!=null||p.name==='You';
+ $('s'+i).innerHTML=['Visited','Steps','Cost'].map((k,j)=>'<div><small>'+k+'</small><b>'+[p.seen.size,show?p.path.length-1:'–',show?p.path.slice(1).reduce((a,b)=>a+g[b],0):'–'][j]+'</b></div>').join('')
+ })
+}
+async function start(){
+ if(state==='running'){state='paused';render();return}
+ if(state==='finished')reset();
+ if(state==='ready'){
+ let token=++version;state='loading';$('go').disabled=true;render();let results;
+ try{if(location.protocol==='file:')throw Error();
+ let r=await fetch('/solve',{method:'POST',body:JSON.stringify(g),signal:AbortSignal.timeout(2500)});results=await r.json();if(!results.BFS)throw Error()
+ }catch{results=null}
+ if(token!==version)return;
+ $('engine').textContent=results?'Python engine':'Offline engine';
+ for(let p of players)if(p.name!=='You')Object.assign(p,results?.[p.name]||solve(p.name,g));else p.seen.add(n+1);
+ $('go').disabled=false
+ }else if(state!=='paused')return;
+ state='running';last=performance.now();render()
+}
+function frame(now){
+ if(state==='running'){
+ let delta=Math.max(0,now-last);last=now;let tick=1000/+$('speed').value;credit+=delta;elapsed+=delta;
+ if(credit>=tick){while(credit>=tick&&state==='running'){credit-=tick;
+ for(let p of players)if(p.name!=='You'&&p.time==null){p.pos=p.order[p.seen.size];p.seen.add(p.pos);if(p.pos===end)p.time=elapsed-credit}
+ if(players.every(p=>p.time!=null)){state='finished';elapsed=Math.max(...players.map(p=>p.time))}
+ }render()}
+ }requestAnimationFrame(frame)
+}
+function move(k){
+ if(!duel||state!=='running')return;let p=players[0],j=adj(p.pos)[k];if(!g[j]||p.time!=null)return;
+ p.pos=j;p.path.push(j);p.seen.add(j);if(j===end){p.time=elapsed+Math.max(0,performance.now()-last);if(players[1].time!=null){elapsed=p.time;state='finished'}}render()
+}
+document.onkeydown=e=>{if($('info').open||!duel||state!=='running'||e.target.tagName==='SELECT')return;
+ let k=['arrowup','arrowright','arrowdown','arrowleft','w','d','s','a'].indexOf(e.key.toLowerCase());if(k>=0){e.preventDefault();move(k%4)}};
+$('pad').querySelectorAll('button').forEach(b=>b.onclick=()=>move(+b.dataset.d));
+$('go').onclick=start;$('newmap').onclick=$('size').onchange=$('terrain').onchange=newMap;$('reset').onclick=$('bot').onchange=reset;
+function mode(v){duel=v;$('speed').value=v?3:20;reset()}
+$('human').onclick=()=>mode(true);$('race').onclick=()=>mode(false);
+function guide(){
+ if(state==='running')start();
+ $('pausedHint').hidden=state!=='paused';
+ $('info').showModal();$('info').scrollTop=0
+}
+$('help').onclick=guide;
+$('got').onclick=$('closeInfo').onclick=()=>$('info').close();
+$('info').onclose=()=>{try{localStorage.setItem('mazeRushGuideV2','seen')}catch{}};
+
+document.onvisibilitychange=()=>{if(document.hidden&&state==='running')start()};
+$('edit').onclick=()=>{reset();state='editing';$('go').disabled=true;draft=g.slice();$('play').hidden=true;$('editbox').hidden=false;$('error').textContent='Drag to paint. The start, flag and outer border are fixed.';draw($('editor'),draft)};
+function paint(e){if(!painting||!draft)return;let r=$('editor').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*n/r.width),y=Math.floor((e.clientY-r.top)*n/r.height),i=y*n+x;
+ if(x>0&&y>0&&x<n-1&&y<n-1&&i!==n+1&&i!==end){draft[i]=+$('brush').value;draw($('editor'),draft)}}
+$('editor').onpointerdown=e=>{painting=true;$('editor').setPointerCapture(e.pointerId);paint(e)};$('editor').onpointermove=paint;window.onpointerup=window.onpointercancel=()=>painting=false;
+$('cancel').onclick=reset;$('save').onclick=()=>{if(!solve('BFS',draft)){$('error').textContent='No route to the flag. Paint a floor through the wall.';return}g=draft;$('terrain').value=g.some(x=>x>1)?1:0;$('seed').textContent='Custom circuit';reset()};
+$('speed').onchange=()=>{credit=0};$('demo').onclick=()=>{
+ n=13;end=154;$('size').value=13;$('terrain').value=1;
+ g=Array(169).fill(0);
+ const rows=['11166666111','10100000001','10101111001','10001001001','11111001001','00000001001','11111111001','10000000001','11111111101','00100000101','11100000111'];
+ rows.forEach((row,y)=>[...row].forEach((v,x)=>g[(y+1)*13+x+1]=+v));
+ $('seed').textContent='Demo / Mud shortcut';reset()
+};
+newMap();requestAnimationFrame(frame);
+let firstVisit=true;
+try{firstVisit=localStorage.getItem('mazeRushGuideV2')!=='seen'}catch{}
+if(firstVisit)guide();
+</script></html>
